@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viva Melhor - Saúde e Longevidade</title>
+    <style>
+        /* Estilos focados em acessibilidade para idosos */
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f9f4; /* Verde bem clarinho */
+            color: #2c3e50;
+        }
+
+        /* Menu Superior */
+        .navbar {
+            display: flex;
+            justify-content: center;
+            background: #ffffff;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .navbar button {
+            background: #e8f5e9;
+            border: 2px solid #2e7d32;
+            color: #1b5e20;
+            padding: 12px 20px;
+            margin: 0 8px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .navbar button.active {
+            background: #2e7d32;
+            color: white;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.4s; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Página Inicial */
+        .boas-vindas {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        h1 { font-size: 32px; color: #1b5e20; margin-bottom: 10px; }
+        p { font-size: 20px; line-height: 1.6; }
+
+        .imagem-saude {
+            width: 100%;
+            height: 250px;
+            background: #cbdccb;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            font-weight: bold;
+            color: #555;
+        }
+
+        /* Card de Destaque (Plano Mensal) */
+        .destaque-plano {
+            background: #fff;
+            border: 3px solid #ff9800; /* Laranja para chamar atenção */
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            margin-top: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .tag-indicacao {
+            background: #ff9800;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .preco {
+            font-size: 36px;
+            color: #e65100;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .botao-acao {
+            display: block;
+            width: 100%;
+            background: #2e7d32;
+            color: white;
+            text-decoration: none;
+            padding: 18px;
+            font-size: 22px;
+            font-weight: bold;
+            border-radius: 15px;
+            border: none;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        /* Rodapé de Confiança */
+        .selo-seguranca {
+            text-align: center;
+            font-size: 14px;
+            color: #777;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <button onclick="mudarAba('inicio')" id="btn-inicio" class="active">Início</button>
+        <button onclick="mudarAba('cursos')" id="btn-cursos">Conhecer Cursos</button>
+    </nav>
+
+    <div class="container">
+        
+        <section id="inicio" class="tab-content active">
+            <div class="boas-vindas">
+                <h1>Sua Saúde em Primeiro Lugar</h1>
+                <p>Descubra como ter mais disposição, vitalidade e alegria em cada novo dia. Você merece viver bem!</p>
+            </div>
+
+            <div class="imagem-saude">
+                [VÍDEO DE APRESENTAÇÃO]
+            </div>
+
+            <div style="background: white; padding: 20px; border-radius: 15px;">
+                <p>⭐ <strong>Método Simples:</strong> Aulas calmas e fáceis de acompanhar.</p>
+                <p>⭐ <strong>Suporte Humano:</strong> Estamos aqui para te ajudar em cada passo.</p>
+            </div>
+
+            <button class="botao-acao" onclick="mudarAba('cursos')">VER PLANOS E CURSOS</button>
+        </section>
+
+        <section id="cursos" class="tab-content">
+            <h1 style="text-align:center;">Nossas Opções</h1>
+
+            <div class="destaque-plano">
+                <span class="tag-indicacao">★ RECOMENDADO PARA COMEÇAR</span>
+                <h2 style="margin:0; font-size: 28px;">Plano Saúde Mensal</h2>
+                <p style="font-size: 20px; margin: 10px 0;">Acesso completo a <strong>14 aulas</strong> exclusivas para sua qualidade de vida.</p>
+                
+                <div class="preco">R$ 12,00</div>
+                <p style="font-size: 16px; color: #666;">(Pagamento único mensal)</p>
+
+                <button class="botao-acao">GARANTIR MINHA VAGA</button>
+            </div>
+
+            <p style="text-align:center; margin-top: 30px; font-size: 18px; color: #666;">
+                Dúvidas? Fale conosco pelo WhatsApp.
+            </p>
+        </section>
+
+        <div class="selo-seguranca">
+            🔒 Site Seguro • Satisfação Garantida
+        </div>
+    </div>
+
+    <script>
+        function mudarAba(id) {
+            // Esconde todas as abas
+            document.querySelectorAll('.tab-content').forEach(aba => aba.classList.remove('active'));
+            document.querySelectorAll('.navbar button').forEach(btn => btn.classList.remove('active'));
+            
+            // Ativa a escolhida
+            document.getElementById(id).classList.add('active');
+            document.getElementById('btn-' + id).classList.add('active');
+            
+            // Sobe a tela para o topo
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
